@@ -16,7 +16,7 @@ export async function checkAndIncrementRateLimit(ip: string, kind: Exclude<Kind,
   const now = new Date();
   const windowMs = 10 * 60 * 1000;
   const limits: Record<Exclude<Kind, "login">, number> = {
-    feedback: 5,
+    feedback: 500,
     reaction: 30,
     report: 10,
   };
