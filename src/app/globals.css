@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper texture for light mode */
+.paper-bg {
+  background-color: #faf7f2;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(217, 119, 6, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(180, 83, 9, 0.06), transparent);
+}
+.dark .paper-bg {
+  background-color: #121110;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(245, 158, 11, 0.07), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(245, 158, 11, 0.05), transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .paper-bg {
+    background-color: #121110;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(245, 158, 11, 0.07), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 0%, rgba(245, 158, 11, 0.05), transparent);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(120, 113, 108, 0.35); border-radius: 999px; }
+
+/* Honeypot field — invisible to humans, visible to bots */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* The ⋮ button must have NO hover effect per spec */
+.dots-btn:hover,
+.dots-btn:focus-visible {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  outline: none !important;
+}
+.dots-btn {
+  transition: none !important;
+  animation: none !important;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-in { animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
